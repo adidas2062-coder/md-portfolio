@@ -303,7 +303,11 @@ a.edition-link:hover { text-decoration: none; }
 }
 @media (max-width: 800px) {
   .season-group { grid-template-columns: minmax(0, 1fr); gap: 12px; }
-  .edition-link { grid-template-columns: minmax(0, 1fr); }
+  .edition-link { grid-template-columns: minmax(0, 1fr); align-content: start; }
+  /* Cards in one row share their row lines: image bottoms and captions line up. */
+  .edition-links > .edition-link { grid-row: span 2; grid-template-rows: subgrid; row-gap: 0; }
+  .edition-links > .edition-link > img { align-self: end; }
+  .edition-links > .edition-link > span { margin-top: clamp(8px, 1.25vw, 18px); align-self: start; }
 }
 
 .edition-footer { margin-top: clamp(40px, 5vw, 72px); padding-top: 4px; border-top-color: var(--ink); }

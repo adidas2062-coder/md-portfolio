@@ -139,6 +139,12 @@ a:focus-visible { outline-color: var(--accent); }
 .entry-copy { border-top-color: var(--ink); }
 .entry-copy b { font-weight: 600; letter-spacing: -.035em; }
 a.photo-entry > .entry-copy > span { color: var(--ink-2); }
+/* Stacked cover: cards in one row share their row lines, so captions line up. */
+@media (max-width: 800px) {
+  .photo-index > .photo-entry { display: grid; grid-row: span 2; grid-template-rows: subgrid; row-gap: 0; }
+  .photo-index > .photo-entry > img { align-self: end; }
+  .photo-index > .photo-entry > .entry-copy { align-self: start; }
+}
 @media (max-width: 380px) {
   .image-heading h1 { font-size: 9.4vw; }
   .to-portfolio { font-size: 14px; }
