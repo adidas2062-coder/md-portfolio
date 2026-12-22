@@ -337,3 +337,8 @@ a.edition-link:hover { text-decoration: none; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0s !important; scroll-behavior: auto !important; }
 }
+
+/* Brand logo in the brand-page credit line (season pages keep the text credit). */
+.brand-credit.has-logo { --logo-u: clamp(11px, 1.1vw, 14px); align-items: center; }
+.credit-logo { display: flex; align-items: center; height: calc(var(--logo-u) * 2); min-width: 0; }
+.credit-logo .lb-logo { display: block; width: auto; max-width: 100%; height: calc(var(--logo-u) * var(--k)); object-fit: contain; object-position: left center; }
