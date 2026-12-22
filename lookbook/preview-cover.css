@@ -28,6 +28,8 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
   letter-spacing: -.09em;
 }
 .image-heading h1 em { font: italic 1.03em/.85 var(--serif); letter-spacing: -.08em; }
+.to-portfolio { display: inline-flex; align-items: center; min-height: 44px; flex: none; font-size: 14px; }
+.to-portfolio:hover { text-decoration: underline; text-underline-offset: 4px; }
 .image-heading p { font: 400 clamp(15px, 1.65vw, 23px)/1 var(--serif); letter-spacing: -.04em; }
 .photo-index {
   display: grid;
