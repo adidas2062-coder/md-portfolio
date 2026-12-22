@@ -488,53 +488,23 @@ main:focus-visible,
 .dashboard-preview:hover { border-color: var(--ink); }
 .dashboard-preview img { display: block; width: 100%; height: auto; }
 
-/* Lookbook — photographs lead */
+/* Lookbook — same head as the other sections, photographs below */
 
-.project-link {
+.lookbook-header {
   display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  grid-template-areas:
-    "ledept ledept ledept ledept kinloch kinloch kinloch kinloch edinburgh edinburgh edinburgh edinburgh"
-    "ledept ledept ledept ledept kinloch kinloch kinloch kinloch copy copy copy copy";
-  grid-template-rows: min-content 1fr;
-  gap: clamp(12px, 1.4vw, 20px);
-  padding-top: clamp(12px, 1.4vw, 20px);
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 16px 32px;
+  align-items: end;
+  margin-bottom: clamp(20px, 2.4vw, 32px);
+  padding-top: 14px;
   border-top: 1px solid var(--ink);
 }
 
-.lookbook-gallery { display: contents; }
-.lookbook-gallery figure { min-width: 0; }
-.lookbook-ledept { grid-area: ledept; }
-.lookbook-kinloch { grid-area: kinloch; }
-.lookbook-edinburgh { grid-area: edinburgh; }
-
-.lookbook-gallery img {
-  width: 100%;
-  height: auto;
-  transition: opacity .2s var(--ease);
-}
-.project-link:hover .lookbook-gallery img { opacity: .92; }
-
-.lookbook-gallery figcaption {
-  margin-top: 10px;
-  color: var(--muted);
-  font-size: 13px;
-  font-weight: 500;
-  letter-spacing: .01em;
-}
-
-.project-copy {
-  grid-area: copy;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  padding-top: clamp(16px, 2vw, 28px);
-  border-top: 1px solid var(--rule);
-}
+.project-copy { min-width: 0; }
 
 .lookbook-title {
   font-family: var(--serif);
-  font-size: clamp(44px, 5vw, 76px);
+  font-size: clamp(48px, 6.4vw, 96px);
   font-weight: 400;
   letter-spacing: -.045em;
   line-height: 1;
@@ -552,7 +522,6 @@ main:focus-visible,
   align-items: center;
   gap: 12px;
   min-height: 48px;
-  margin-top: 24px;
   padding: 10px 20px;
   color: var(--paper);
   background: var(--ink);
@@ -561,13 +530,40 @@ main:focus-visible,
   transition: background-color .15s var(--ease);
 }
 .project-action .link-label { text-decoration: none; }
-.project-link:is(:hover, :focus-visible) .project-action { background: var(--accent-ink); }
-.project-link:is(:hover, :focus-visible) .project-action .link-label {
+.project-action:is(:hover, :focus-visible) { background: var(--accent-ink); }
+.project-action:is(:hover, :focus-visible) .link-label {
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: .24em;
 }
+
+/* Column widths follow each photo's own ratio (2:3, 2:3, 1080:771), so the three
+   photos share one height without cropping and nothing is left empty below. */
+.project-link {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 2fr) minmax(0, 4.2fr);
+  align-items: start;
+  gap: clamp(12px, 1.4vw, 20px);
+}
 .project-link:focus-visible { outline-offset: 6px; }
+
+.lookbook-gallery { display: contents; }
+.lookbook-gallery figure { min-width: 0; }
+
+.lookbook-gallery img {
+  width: 100%;
+  height: auto;
+  transition: opacity .2s var(--ease);
+}
+.project-link:hover .lookbook-gallery img { opacity: .92; }
+
+.lookbook-gallery figcaption {
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: .01em;
+}
 
 /* Footer — the contact is the last thing on the sheet */
 
@@ -614,14 +610,8 @@ main:focus-visible,
 }
 
 @media (max-width: 900px) {
-  .project-link {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-template-areas:
-      "ledept kinloch"
-      "edinburgh edinburgh"
-      "copy copy";
-    grid-template-rows: auto;
-  }
+  .project-link { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .lookbook-edinburgh { grid-column: 1 / -1; }
 }
 
 /* Phone */
@@ -668,7 +658,9 @@ main:focus-visible,
   .dashboard-header { grid-template-columns: minmax(0, 1fr); }
   .dashboard-section .dashboard-preview { margin-inline: calc(var(--gutter) * -1); border-inline: 0; }
 
-  .lookbook-title { font-size: clamp(44px, 13vw, 60px); }
+  .lookbook-header { grid-template-columns: minmax(0, 1fr); }
+  .lookbook-header .project-action { justify-self: start; }
+  .lookbook-title { font-size: clamp(44px, 13vw, 64px); }
 
   .site-footer {
     grid-template-columns: minmax(0, 1fr) auto;
