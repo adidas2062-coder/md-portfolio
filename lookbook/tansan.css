@@ -392,7 +392,7 @@
   align-items: center;
   gap: 4px 16px;
   padding: 12px 0;
-  background: #fcfbf8;
+  background: var(--paper, #f1f0eb);
   border-bottom: 1px solid var(--line);
 }
 .ts-catalog-head h2 { line-height: 1.25; text-wrap: balance; }
