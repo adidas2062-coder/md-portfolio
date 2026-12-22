@@ -419,6 +419,19 @@ main:focus-visible,
   line-height: 1.3;
 }
 
+/* Brand logos: heights are set per mark (--h) so they read at a similar optical size. */
+.brand-row ul { align-items: center; }
+.brand-row li { display: flex; align-items: center; min-height: 56px; }
+.brand-logo {
+  display: block;
+  width: auto;
+  height: calc(var(--h) * var(--logo-scale, 1));
+  max-width: 100%;
+}
+@media (min-width: 761px) {
+  .brand-row { align-items: center; }
+}
+
 /* MD briefing */
 
 .dashboard-header {
@@ -649,7 +662,8 @@ main:focus-visible,
   .brand-row { grid-template-columns: minmax(0, 1fr); }
   .brand-row { gap: 6px; padding-block: 16px 18px; }
   .brand-row ul { gap: 2px 20px; }
-  .brand-row li { font-size: 21px; }
+  .brand-row li { font-size: 21px; min-height: 48px; }
+  .brand-row ul { --logo-scale: .82; gap: 4px 24px; }
 
   .dashboard-header { grid-template-columns: minmax(0, 1fr); }
   .dashboard-section .dashboard-preview { margin-inline: calc(var(--gutter) * -1); border-inline: 0; }
