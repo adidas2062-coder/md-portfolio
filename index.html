@@ -142,11 +142,11 @@
     }
 
     .lookbook-section .project-link {
-      grid-template-columns: repeat(2, minmax(0, 1fr)) minmax(0, 1.38fr);
+      grid-template-columns: minmax(0, 1.38fr) repeat(2, minmax(0, 1fr));
       grid-template-rows: min-content auto;
       grid-template-areas:
-        "ledept kinloch edinburgh"
-        "ledept kinloch copy";
+        "edinburgh kinloch ledept"
+        "copy kinloch ledept";
       gap: clamp(10px, 1.25vw, 18px);
       padding: clamp(12px, 1.65vw, 24px);
     }
@@ -188,8 +188,8 @@
         grid-template-columns: repeat(2, minmax(0, 1fr));
         grid-template-rows: auto;
         grid-template-areas:
-          "ledept kinloch"
           "edinburgh edinburgh"
+          "kinloch ledept"
           "copy copy";
         row-gap: 14px;
       }
@@ -413,17 +413,17 @@
       <article class="project project-lookbook">
         <a class="project-link" href="lookbook/index.html" aria-labelledby="lookbook-title lookbook-action" aria-describedby="lookbook-description">
           <div class="lookbook-gallery">
-            <figure class="lookbook-ledept">
-              <img src="lookbook/assets/urban-office-essentials/016.webp" width="1000" height="1500" loading="lazy" alt="상자 옆에 앉아 있는 모델의 룩북 사진">
-              <figcaption lang="en">LEDEPT</figcaption>
+            <figure class="lookbook-edinburgh">
+              <img src="lookbook/assets/edinburgh-spring-one/008.webp" width="1080" height="771" loading="lazy" alt="실내에서 아우터를 입은 두 모델의 룩북 사진">
+              <figcaption lang="en">EDINBURGH CLUB</figcaption>
             </figure>
             <figure class="lookbook-kinloch">
               <img src="lookbook/assets/quiet-utility/002.webp" width="1000" height="1500" loading="lazy" alt="금속 배경 앞에 선 수트 차림 모델의 룩북 사진">
               <figcaption lang="en">CONNECT KINLOCH</figcaption>
             </figure>
-            <figure class="lookbook-edinburgh">
-              <img src="lookbook/assets/edinburgh-spring-one/008.webp" width="1080" height="771" loading="lazy" alt="실내에서 아우터를 입은 두 모델의 룩북 사진">
-              <figcaption lang="en">EDINBURGH CLUB</figcaption>
+            <figure class="lookbook-ledept">
+              <img src="lookbook/assets/urban-office-essentials/016.webp" width="1000" height="1500" loading="lazy" alt="상자 옆에 앉아 있는 모델의 룩북 사진">
+              <figcaption lang="en">LEDEPT</figcaption>
             </figure>
           </div>
           <div class="project-copy">

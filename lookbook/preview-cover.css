@@ -39,12 +39,12 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
   margin-top: clamp(18px, 3vw, 44px);
 }
 .photo-entry { display: block; min-width: 0; }
-.photo-entry:first-child { margin-top: clamp(52px, 6.2vw, 92px); }
-.photo-entry:last-child { margin-top: clamp(145px, 15.5vw, 224px); }
+.photo-entry.ledept-entry { margin-top: clamp(52px, 6.2vw, 92px); }
+.photo-entry.tansan-photo-entry { margin-top: clamp(145px, 15.5vw, 224px); }
 .photo-entry img { object-fit: cover; }
-.photo-entry:first-child img { aspect-ratio: 4 / 5; object-position: 50% 30%; }
-.photo-entry:nth-child(2) img { aspect-ratio: 2 / 3; }
-.photo-entry:last-child img { aspect-ratio: 3 / 2; }
+.photo-entry.ledept-entry img { aspect-ratio: 4 / 5; object-position: 50% 30%; }
+.photo-entry.kinloch-entry img { aspect-ratio: 2 / 3; }
+.photo-entry.tansan-photo-entry img { aspect-ratio: 3 / 2; }
 .entry-copy {
   display: grid;
   gap: 4px;
@@ -62,10 +62,10 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
   .image-heading h1 { font-size: clamp(32px, 10.7vw, 66px); }
   .image-heading p { font-size: 15px; }
   .photo-index { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 9px 10px; margin-top: 18px; }
-  .photo-entry:first-child, .photo-entry:last-child { margin-top: 0; }
-  .photo-entry:nth-child(2) img { aspect-ratio: 4 / 5; object-position: 50% 43%; }
-  .photo-entry:last-child { grid-column: 1 / -1; }
-  .photo-entry:last-child img { aspect-ratio: 1.8; object-position: center 45%; }
+  .photo-entry.ledept-entry, .photo-entry.tansan-photo-entry { margin-top: 0; }
+  .photo-entry.kinloch-entry img { aspect-ratio: 4 / 5; object-position: 50% 43%; }
+  .photo-entry.tansan-photo-entry { grid-column: 1 / -1; }
+  .photo-entry.tansan-photo-entry img { aspect-ratio: 1.8; object-position: center 45%; }
   .entry-copy { margin-top: 7px; gap: 4px; }
   .entry-copy b { font-size: clamp(13px, 3.9vw, 18px); }
 }
