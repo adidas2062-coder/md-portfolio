@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="description" content="패션 온라인 MD 전주원의 프로젝트, 운영 브랜드와 경력.">
+  <title>전주원 | 패션 온라인 MD 포트폴리오</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    /* An opened career card takes the full row; the closed ones share the next row. */
+    @media (min-width: 661px) {
+      .experience-grid {
+        display: flex;
+        flex-wrap: wrap;
+      }
+
+      .experience-card {
+        flex: 1 1 calc((100% - 28px) / 3);
+        min-width: 0;
+      }
+
+      .experience-card:has(.experience-details[open]) {
+        flex-basis: 100%;
+        order: -1;
+      }
+
+      .experience-details dl {
+        columns: 2;
+        column-gap: clamp(24px, 3vw, 44px);
+      }
+
+      .experience-details dl > div {
+        break-inside: avoid;
+      }
+    }
+
+    @media (min-width: 921px) {
+      .experience-details dl {
+        columns: 3;
+      }
+    }
+
+    .experience-details {
+      margin-top: 16px;
+      border-top: 1px solid var(--rule);
+    }
+
+    .experience-details summary {
+      min-height: 44px;
+      padding-block: 10px;
+      color: #4d5628;
+      cursor: pointer;
+      font-size: 15px;
+      font-weight: 750;
+    }
+
+    .experience-details summary:hover {
+      text-decoration: underline;
+      text-underline-offset: .24em;
+    }
+
+    .experience-details summary:focus-visible {
+      outline: 2px solid #505a13;
+      outline-offset: 2px;
+    }
+
+    .experience-details dl {
+      margin: 0;
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    .experience-details dl > div {
+      padding-top: 12px;
+    }
+
+    .experience-details dt {
+      font-weight: 750;
+    }
+
+    .experience-details dd {
+      margin: 3px 0 0;
+      color: #494b3e;
+      overflow-wrap: anywhere;
+    }
+
+    .link-label,
+    .skip-link,
+    .site-header nav a,
+    .site-footer a {
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: .24em;
+    }
+
+    .site-header .link-label,
+    .site-header nav a,
+    .site-footer a {
+      color: #4d5628;
+    }
+
+    .site-header .wordmark:is(:hover, :focus-visible) .link-label,
+    .site-header nav a:is(:hover, :focus-visible),
+    .site-footer a:is(:hover, :focus-visible) {
+      color: #2d351b;
+      text-decoration-thickness: 2px;
+    }
+
+    .skip-link:is(:hover, :focus-visible) {
+      text-decoration-thickness: 2px;
+    }
+
+    .dashboard-original:is(:hover, :focus-visible) {
+      background: #232a17;
+    }
+
+    .lookbook-section .project-action {
+      min-height: 44px;
+      padding: 7px 12px;
+      color: #424a28;
+      border: 1px solid #7c805f;
+      background: #f5efdf;
+    }
+
+    .lookbook-section .project-link:is(:hover, :focus-visible) {
+      background: #e1d7bd;
+    }
+
+    .lookbook-section .project-link:is(:hover, :focus-visible) .project-action {
+      border-color: #4d5628;
+      background: #e5e7d0;
+    }
+
+    .lookbook-section .project-link {
+      grid-template-columns: repeat(2, minmax(0, 1fr)) minmax(0, 1.38fr);
+      grid-template-rows: min-content auto;
+      grid-template-areas:
+        "ledept kinloch edinburgh"
+        "ledept kinloch copy";
+      gap: clamp(10px, 1.25vw, 18px);
+      padding: clamp(12px, 1.65vw, 24px);
+    }
+
+    .lookbook-section .lookbook-gallery {
+      display: contents;
+    }
+
+    .lookbook-section .lookbook-gallery .lookbook-ledept {
+      grid-area: ledept;
+    }
+
+    .lookbook-section .lookbook-gallery .lookbook-kinloch {
+      grid-area: kinloch;
+    }
+
+    .lookbook-section .lookbook-gallery .lookbook-edinburgh {
+      grid-area: edinburgh;
+    }
+
+    .lookbook-section .project-copy {
+      align-self: start;
+      padding: clamp(12px, 1.2vw, 17px) 0 0;
+      border-top: 1px solid var(--project-line);
+    }
+
+    .lookbook-section .lookbook-title {
+      margin-block: 0 7px;
+      font-size: clamp(34px, 3.6vw, 54px);
+      text-wrap: balance;
+    }
+
+    .lookbook-section .project-description {
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 800px) {
+      .lookbook-section .project-link {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-rows: auto;
+        grid-template-areas:
+          "ledept kinloch"
+          "edinburgh edinburgh"
+          "copy copy";
+        row-gap: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 이동</a>
+
+  <header class="site-header frame" id="top">
+    <a class="wordmark" href="#top" aria-label="전주원 포트폴리오 맨 위로">
+      <span class="wordmark-dot" aria-hidden="true"></span> <span class="link-label">전주원</span>
+    </a>
+    <nav aria-label="포트폴리오">
+      <a href="#projects">MD 브리핑</a>
+      <a href="#experience">경력</a>
+      <a href="#brands">운영 브랜드</a>
+    </nav>
+  </header>
+
+  <main id="main" class="frame" tabindex="-1">
+    <section class="hero" id="intro" aria-labelledby="hero-title" tabindex="-1">
+      <div class="hero-copy">
+        <p class="eyebrow">패션 온라인 MD 포트폴리오</p>
+        <h1 id="hero-title">상품에서<br> <span>브랜드까지.</span></h1>
+        <p class="hero-summary">브랜드 론칭과 콘텐츠 제작부터<br class="wide-break"> 멀티채널 운영, 상품 업무 자동화와 리오더까지.</p>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <img src="cover.jpg" width="880" height="1100" alt="" fetchpriority="high">
+      </div>
+    </section>
+
+    <section class="section" id="experience" aria-labelledby="experience-title">
+      <header class="section-heading">
+        <h2 id="experience-title" lang="en">Experience</h2>
+        <p>경력 요약</p>
+      </header>
+      <div class="experience-grid">
+        <article class="experience-card">
+          <h3>탄산마그네슘</h3>
+          <p class="experience-lead">온라인 MD팀 5명 리딩</p>
+          <p>무신사·29CM·카페24 운영. 상품등록·이미지·바코드 자동화 및 리오더.</p>
+          <details class="experience-details">
+            <summary aria-label="탄산마그네슘 경력 상세">경력 상세</summary>
+            <dl>
+              <div>
+                <dt>팀 운영</dt>
+                <dd>온라인 MD팀장으로 MD 2명, AMD 2명, CS 1명의 업무를 배분하고 진행 상황을 취합해 보고했습니다. 디자인·생산·물류·관리 부서와 발매·배송·행사 일정을 조율했습니다.</dd>
+              </div>
+              <div>
+                <dt>채널 영업과 프로모션</dt>
+                <dd>무신사·29CM·카페24 운영을 맡았습니다. 플랫폼 행사 제안의 기간·대상 상품·할인·쿠폰 조건을 검토하고, 승인 내용을 채널 담당자에게 전달했습니다. 선발매 가등록과 자사몰 행사 설정도 직접 진행했습니다.</dd>
+              </div>
+              <div>
+                <dt>상품 등록과 발매</dt>
+                <dd>시즌·협업 상품의 라인시트와 등록 자료를 연결하고, 상품명·가격·옵션 식별 정보·이미지를 검수했습니다. 품번과 바코드 기준을 정리해 상품과 컬러·사이즈 옵션을 구분했습니다.</dd>
+              </div>
+              <div>
+                <dt>예약배송과 리오더</dt>
+                <dd>상품·옵션별 입고 예정과 실제 출고를 한곳에서 확인할 수 있도록 예약배송 관리안을 만들었습니다. 생산·물류·CS의 확인 항목을 나누고, 승인된 리오더 수량을 생산에 전달했습니다.</dd>
+              </div>
+              <div>
+                <dt>업무 자동화와 팀 교육</dt>
+                <dd>상품 등록, 자사몰 이미지 정비와 예약배송 확인에 자동화 도구를 활용했습니다. 팀원에게 실무에서 AI 도구를 쓰는 방법을 교육하고 이미지 작업 도구를 공유했습니다.</dd>
+              </div>
+              <div>
+                <dt>IP 콜라보 발매 준비</dt>
+                <dd>‘마루는 강쥐’ 협업에서 디자인팀의 라인시트 작성 요청을 받고, 무신사 발매에 필요한 상품자료 준비를 조율했습니다.</dd>
+                <dd>‘안녕자두야’ 26FW 2차 협업을 진행하며 무신사 드롭·라이브용 상품기술서에 담을 판매 포인트와 착장·룩북 자료 준비를 검토했습니다.</dd>
+              </div>
+              <div>
+                <dt>일본 홀세일·별주 협의</dt>
+                <dd>일본 홀세일 제안 자료의 보완을 요청하고, 현지 유통 파트너와 별주 상품의 기획·공급 방향을 협의했습니다.</dd>
+              </div>
+              <div>
+                <dt>면세 채널 검토</dt>
+                <dd>온라인 면세점 입점과 기내면세 병행 방안을 협의했습니다. 온라인 채널 우선 전개 순서와 상품·이미지 자료 전달, 브랜드관 구성과 상품 등록의 역할 분담을 검토했습니다.</dd>
+              </div>
+              <div>
+                <dt>팝업 준비와 업무 인계</dt>
+                <dd>더현대 글로벌 일본·대만 팝업의 회차와 입고 일정을 검토했습니다. 팝업 입점 자료와 상품 물량·선적 준비를 담당 부서와 조율하고, 오프라인 담당자에게 파트너 창구와 논의 내용을 인계했습니다.</dd>
+              </div>
+            </dl>
+          </details>
+        </article>
+        <article class="experience-card">
+          <h3>원풍물산</h3>
+          <p class="experience-lead">5개 브랜드 운영</p>
+          <p class="season-label">25FW 평균 객단가</p>
+          <p class="metric">3~4만원대 <span aria-label="에서">→</span> 12만원대</p>
+          <details class="experience-details">
+            <summary aria-label="원풍물산 경력 상세">경력 상세</summary>
+            <dl>
+              <div>
+                <dt>역할과 운영 범위</dt>
+                <dd>E-BIZ팀 영업 MD(계장)로 커넥트킨록·에든버러클럽·킨록앤더슨·킨록바이·오버캐스트의 온라인 채널을 총괄 운영했습니다. 무신사·29CM·자사몰을 중심으로 운영하고 매장팀과 판매 상황과 재고 이동을 조율했습니다.</dd>
+              </div>
+              <div>
+                <dt>신규 입점</dt>
+                <dd>커넥트킨록의 무신사글로벌·조조타운 신규 입점을 주도했습니다. 에든버러클럽의 무신사글로벌 입점을 진행하고, 킨록바이의 무신사 입점을 추진했습니다.</dd>
+              </div>
+              <div>
+                <dt>시즌 상품과 기획전</dt>
+                <dd>플랫폼 담당 MD와 주차별 기획전과 시즌 프로모션을 기획하고, 행사 자료를 작성해 진행을 관리했습니다. 기획 MD와 상품명·컬러명을 정하고, 상품·룩북 등록과 사방넷·자사몰 초기 설정을 맡았습니다. 브랜드별 가격 정책도 수립·관리했습니다.</dd>
+              </div>
+              <div>
+                <dt>데이터와 자동화</dt>
+                <dd>매출을 일·주·월, 브랜드·상품 단위로 분석했습니다. 날씨와 무신사 카테고리 랭킹을 참고해 반응 상품, 행사 시점과 노출 방향을 판단했습니다. Python과 AI 도구로 일별 매출 데이터를 자동 수집·분석하는 흐름을 구축했습니다.</dd>
+              </div>
+              <div>
+                <dt>콘텐츠와 마케팅</dt>
+                <dd>디자이너와 시즌 스타일링 및 촬영을 기획했습니다. 무신사 상품광고·메타 광고, 릴스·쇼츠·유튜브 콘텐츠 운영을 맡았습니다. 대행사 발행 관리, 인플루언서 섭외·시딩, 체험단·리뷰, 스냅 촬영과 AI 이미지 제작도 진행했습니다.</dd>
+              </div>
+              <div>
+                <dt>재고·물류·정산</dt>
+                <dd>ERP로 재고와 매출을 확인해 보고하고, 입출고 일정과 채널 간 재고 이동을 조율했습니다. 월별 플랫폼 정산과 ERP 마감을 진행하고 출고·협찬·CS 업무를 점검했습니다.</dd>
+              </div>
+              <div>
+                <dt>25FW 성과</dt>
+                <dd>고할인 중심의 판매 방식을 조정하고 브랜드 표현과 가격 정책을 정비해 25FW 평균 객단가를 3~4만원대에서 12만원대로 높였습니다. 같은 기간 매출을 유지하거나 소폭 늘리면서 수익성을 개선했습니다.</dd>
+              </div>
+            </dl>
+          </details>
+        </article>
+        <article class="experience-card">
+          <h3>아스프로</h3>
+          <p class="experience-lead">LEDEPT 론칭·메인 MD</p>
+          <p>룩북 기획·촬영·보정과 상세페이지 제작. enNITTUDE·M12 운영.</p>
+          <details class="experience-details">
+            <summary aria-label="아스프로 경력 상세">경력 상세</summary>
+            <dl>
+              <div>
+                <dt>역할</dt>
+                <dd>MD팀 온라인 MD(주임)로 남성 니트 LEDEPT, 여성 니트 enNITTUDE, CJ홈쇼핑 브랜드 M12를 담당했습니다.</dd>
+              </div>
+              <div>
+                <dt>LEDEPT · 론칭 및 메인 MD</dt>
+                <dd>시즌 생산 물량을 기획하고 판매율을 바탕으로 리오더와 재고 소진 전략을 세웠습니다. 무신사·OCO·온더룩 초기 입점 설정, 상품 등록과 기획전을 맡았습니다. 룩북 기획·촬영·보정, 상세페이지 제작과 자사몰·SNS 운영을 진행했습니다.</dd>
+              </div>
+              <div>
+                <dt>enNITTUDE · 온라인 채널 확장</dt>
+                <dd>브랜드 초기 운영을 정비하고 자사몰·스마트스토어·종합몰·폐쇄몰 입점과 운영을 맡았습니다. 무신사 입점 설정을 완료하고 W컨셉 초기 세팅을 진행했습니다. 출고·반품 흐름과 채널 재고를 관리했습니다.</dd>
+              </div>
+              <div>
+                <dt>M12 · CJ홈쇼핑 운영</dt>
+                <dd>방송 전 가용 수량과 수요를 계획하고 협력사와 물량을 조율했습니다. 방송 중 실적을 확인하고 방송 후 성과를 분석했습니다. 회수 재고의 온라인 판매를 기획해 방송 종료 상품의 온라인 재고 전환율 개선에 기여했습니다.</dd>
+              </div>
+              <div>
+                <dt>콘텐츠 제작과 운영 도구</dt>
+                <dd>Photoshop과 Illustrator로 상세페이지·룩북·썸네일·SNS 콘텐츠를 제작했습니다. 사방넷으로 주문·재고를 연동하고, ERP·Excel·Google Sheets로 판매·방송 실적, 입출고 일정과 재고를 관리했습니다.</dd>
+              </div>
+            </dl>
+          </details>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="brands" aria-labelledby="brands-title" tabindex="-1">
+      <header class="section-heading">
+        <h2 id="brands-title" lang="en">Brand Index</h2>
+        <p>회사별 운영 브랜드</p>
+      </header>
+      <div class="brand-index">
+        <div class="brand-row">
+          <h3>탄산마그네슘</h3>
+          <ul aria-label="탄산마그네슘 운영 브랜드">
+            <li>탄산마그네슘</li>
+          </ul>
+        </div>
+        <div class="brand-row">
+          <h3>원풍물산</h3>
+          <ul aria-label="원풍물산 운영 브랜드">
+            <li>커넥트킨록</li>
+            <li>에든버러클럽</li>
+            <li>킨록앤더슨</li>
+            <li>킨록바이</li>
+            <li>오버캐스트</li>
+          </ul>
+        </div>
+        <div class="brand-row">
+          <h3>아스프로</h3>
+          <ul aria-label="아스프로 운영 브랜드">
+            <li lang="en">LEDEPT</li>
+            <li lang="en">enNITTUDE</li>
+            <li lang="en">M12</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section dashboard-section" id="projects" aria-labelledby="briefing-title" tabindex="-1">
+      <div class="dashboard-project">
+        <header class="dashboard-header">
+          <div>
+            <h2 id="briefing-title">무신사 남성 캐주얼 MD 브리핑</h2>
+            <p id="briefing-usage">무신사 남성 캐주얼 상품의 흐름을 MD 관점에서 살펴봅니다.</p>
+          </div>
+          <div class="dashboard-actions">
+            <a class="dashboard-original" href="https://adidas2062-coder.github.io/mens-md-dashboard/" rel="noreferrer"><span class="link-label">브리핑 원본 열기</span> <span aria-hidden="true">↗</span></a>
+          </div>
+        </header>
+        <a class="dashboard-preview" href="https://adidas2062-coder.github.io/mens-md-dashboard/" rel="noreferrer" aria-label="무신사 남성 캐주얼 MD 브리핑 원본 열기">
+          <picture>
+            <source media="(max-width: 660px)" srcset="briefing-mobile.webp" width="780" height="912">
+            <source media="(max-width: 920px)" srcset="briefing-tablet.webp" width="1520" height="740">
+            <img src="briefing-desktop.webp" width="2560" height="700" loading="lazy" alt="12월 22일 오늘 랭킹 화면. 오늘의 인사이트에 무슨 일, 왜, 할 일이 정리되어 있습니다.">
+          </picture>
+        </a>
+      </div>
+    </section>
+
+    <section class="section lookbook-section" id="lookbook" aria-labelledby="lookbook-title">
+      <article class="project project-lookbook">
+        <a class="project-link" href="lookbook/index.html" aria-labelledby="lookbook-title lookbook-action" aria-describedby="lookbook-description">
+          <div class="lookbook-gallery">
+            <figure class="lookbook-ledept">
+              <img src="lookbook/assets/urban-office-essentials/016.webp" width="1000" height="1500" loading="lazy" alt="상자 옆에 앉아 있는 모델의 룩북 사진">
+              <figcaption lang="en">LEDEPT</figcaption>
+            </figure>
+            <figure class="lookbook-kinloch">
+              <img src="lookbook/assets/quiet-utility/002.webp" width="1000" height="1500" loading="lazy" alt="금속 배경 앞에 선 수트 차림 모델의 룩북 사진">
+              <figcaption lang="en">CONNECT KINLOCH</figcaption>
+            </figure>
+            <figure class="lookbook-edinburgh">
+              <img src="lookbook/assets/edinburgh-spring-one/008.webp" width="1080" height="771" loading="lazy" alt="실내에서 아우터를 입은 두 모델의 룩북 사진">
+              <figcaption lang="en">EDINBURGH CLUB</figcaption>
+            </figure>
+          </div>
+          <div class="project-copy">
+            <h2 class="lookbook-title" id="lookbook-title" lang="en">Lookbook Archive</h2>
+            <p class="project-description" id="lookbook-description">브랜드별 룩북과 상품을 둘러볼 수 있는 아카이브.</p>
+            <span class="project-action" id="lookbook-action"><span class="link-label">룩북 열기</span> <span aria-hidden="true">→</span></span>
+          </div>
+        </a>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer frame">
+    <p>전주원</p>
+    <a href="#top">맨 위로 <span aria-hidden="true">↑</span></a>
+  </footer>
+</body>
+</html>
