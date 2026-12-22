@@ -162,3 +162,7 @@ a.photo-entry > .entry-copy > b.entry-logo { display: flex; align-items: center;
 @media (max-width: 800px) {
   .photo-index { --logo-u: clamp(9px, 3vw, 14px); }
 }
+/* Phones: Portfolio sits on its own line under the title, as on the brand pages. */
+@media (max-width: 615px) {
+  .image-heading { flex-direction: column; align-items: flex-start; gap: 9px; }
+}

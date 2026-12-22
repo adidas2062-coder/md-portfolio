@@ -207,7 +207,6 @@ img { display: block; max-width: 100%; }
 
 .section {
   margin-bottom: clamp(88px, 10vw, 160px);
-  scroll-margin-top: 88px;
 }
 
 .section:focus-visible,
@@ -431,6 +430,11 @@ main:focus-visible,
 @media (min-width: 761px) {
   .brand-row { align-items: center; }
 }
+/* Tablet: company name above its logos so a row of five reads 3 + 2, as on phones and wide screens. */
+@media (min-width: 761px) and (max-width: 1099px) {
+  .brand-row { grid-template-columns: minmax(0, 1fr); align-items: start; }
+  .brand-row ul { --logo-scale: .9; max-width: 860px; }
+}
 
 /* MD briefing */
 
@@ -618,7 +622,6 @@ main:focus-visible,
 
 @media (max-width: 760px) {
   html { scroll-padding-top: 16px; }
-  .section { scroll-margin-top: 16px; }
 
   .site-header { padding-block: 6px; gap: 0 16px; }
   .site-header nav { gap: 0 16px; font-size: 15px; }
