@@ -437,6 +437,29 @@ a:focus-visible {
   font-weight: 650;
 }
 
+.earlier-career {
+  margin-top: 32px;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.earlier-career h3 {
+  margin: 0 0 8px;
+  color: var(--ink);
+  font-size: 15px;
+}
+
+.earlier-career ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.earlier-career strong {
+  color: var(--ink);
+}
+
 .experience-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
