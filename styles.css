@@ -18,16 +18,17 @@
   --signal: #dce958;
   --sans: "JW Sans", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
   --serif: "Times New Roman", Times, "AppleMyungjo", serif;
-  --gutter: clamp(20px, 4vw, 56px);
+  --gutter: max(clamp(20px, 4vw, 56px), env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
   --ease: cubic-bezier(.2, .7, .2, 1);
 }
 
 * { box-sizing: border-box; }
 
-html { scroll-padding-top: 88px; }
+html { scroll-padding-top: calc(88px + env(safe-area-inset-top, 0px)); }
 
 body {
   margin: 0;
+  padding-bottom: env(safe-area-inset-bottom, 0px); /* 앱으로 열었을 때 홈 막대 자리 */
   background: var(--paper);
   color: var(--ink);
   font-family: var(--sans);
@@ -79,7 +80,8 @@ img { display: block; max-width: 100%; }
   align-items: center;
   justify-content: space-between;
   gap: 0 24px;
-  min-height: 64px;
+  min-height: calc(64px + env(safe-area-inset-top, 0px));
+  padding-top: env(safe-area-inset-top, 0px);
   border-bottom: 1px solid var(--rule);
 }
 
@@ -621,9 +623,9 @@ main:focus-visible,
 /* Phone */
 
 @media (max-width: 760px) {
-  html { scroll-padding-top: 16px; }
+  html { scroll-padding-top: calc(16px + env(safe-area-inset-top, 0px)); }
 
-  .site-header { padding-block: 6px; gap: 0 16px; }
+  .site-header { padding-block: calc(6px + env(safe-area-inset-top, 0px)) 6px; gap: 0 16px; }
   .site-header nav { gap: 0 16px; font-size: 15px; }
 
   .hero {

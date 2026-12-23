@@ -16,12 +16,12 @@
   --ease: cubic-bezier(.2, .7, .2, 1);
 }
 body, h1, p, figure { margin: 0; }
-body { -webkit-font-smoothing: antialiased; }
+body { -webkit-font-smoothing: antialiased; padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px); }
 a { text-decoration: none; color: inherit; }
 img { display: block; width: 100%; height: auto; }
 a:focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
-.skip { position: absolute; z-index: 1; padding: 8px 12px; transform: translateY(-120%); background: #fff; color: #171715; }
-.skip:focus { transform: none; }
+.skip { position: absolute; top: 0; left: 0; z-index: 1; padding: 8px 12px; transform: translateY(-120%); background: #fff; color: #171715; }
+.skip:focus { transform: translateY(env(safe-area-inset-top, 0px)); }
 
 .index-cover { color: var(--ink); background: var(--paper); word-break: keep-all; }
 .image-layout { max-width: 1510px; margin: 0 auto; padding: clamp(20px, 3.7vw, 55px); }
