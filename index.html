@@ -16,7 +16,21 @@
   <meta property="og:locale" content="ko_KR">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=7">
+  <link rel="stylesheet" href="styles.css?v=8">
+  <script>
+    /* 첫 그림이 나오기 전에 실행: 오프닝을 볼 조건이면 화면을 옷감 색으로 먼저 채운다. */
+    (function (d) {
+      try {
+        var nav = performance.getEntriesByType('navigation')[0];
+        var seen = sessionStorage.getItem('opening-seen');
+        if (!matchMedia('(prefers-reduced-motion: reduce)').matches) sessionStorage.setItem('opening-seen', '1');
+        if (seen || location.hash || (nav && nav.type === 'back_forward') || !window.WebGL2RenderingContext ||
+            matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        d.classList.add('opening-wait');
+        new Image().src = 'hero-cloth.jpg';
+      } catch (e) {}
+    })(document.documentElement);
+  </script>
 </head>
 <body id="top">
   <a class="skip-link" href="#main">본문으로 이동</a>
@@ -41,7 +55,7 @@
         <p class="hero-summary">브랜드 론칭과 콘텐츠 제작부터<br class="wide-break"> 멀티채널 운영, 상품 업무 자동화와 리오더까지.</p>
       </div>
       <div class="hero-visual" aria-hidden="true">
-        <img src="cover.jpg" width="880" height="1100" alt="" fetchpriority="high">
+        <img src="hero-thread.jpg" width="1080" height="1080" alt="" fetchpriority="high">
       </div>
     </section>
 
@@ -265,5 +279,6 @@
     <a href="mailto:adidas2062@gmail.com">adidas2062@gmail.com</a>
     <a href="#top">맨 위로 <span aria-hidden="true">↑</span></a>
   </footer>
+  <script src="opening.js?v=1"></script>
 </body>
 </html>

@@ -682,3 +682,38 @@ main:focus-visible,
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0s !important; scroll-behavior: auto !important; }
 }
+
+/* 오프닝 — 스크립트가 멈춰도 1.6초 뒤에는 저절로 걷힌다 */
+html.opening-wait::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  background: #0b0b0c;
+  pointer-events: none;
+  animation: opening-safety 0s 1.6s forwards;
+}
+html.opening-hold::before { animation: none; }
+@keyframes opening-safety { to { visibility: hidden; } }
+.opening-cloth {
+  position: fixed;
+  inset: 0;
+  z-index: 31;
+  width: 100%;
+  height: 100%;
+  touch-action: pan-y pinch-zoom;
+}
+.opening-cloth.is-leaving { opacity: 0 !important; transition: opacity .16s linear !important; }
+@media (prefers-reduced-motion: reduce) { html.opening-wait::before, .opening-cloth { display: none; } }
+@media print { html.opening-wait::before, .opening-cloth { display: none; } }
+
+/* 첫 화면 사진: 실이 칸의 왼쪽 아래에서 오른쪽 위로 지나가는 자리 */
+.hero-visual { background: #111112; }
+.hero-visual img { object-position: 46% 50%; }
+@media (max-width: 760px) { .hero-visual img { object-position: 50% 53%; } }
+
+/* 사진 위의 옷감 움직임. 위아래 스크롤은 막지 않는다 */
+.hero-visual { touch-action: pan-y pinch-zoom; }
+.hero-cloth { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { .hero-cloth { display: none; } }
+@media print { .hero-cloth { display: none; } }
