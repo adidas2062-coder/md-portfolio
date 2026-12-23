@@ -1,0 +1,68 @@
+/* Music video block for the Timeless Blend season page and its LEDEPT index teaser.
+   Loaded only by those two pages, so other lookbook pages are untouched. */
+
+/* Season page: a full-width player between the intro and the first photo. */
+.music-video { margin-top: clamp(20px, 3vw, 44px); scroll-margin-top: 16px; }
+.mv-stage { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: #111; }
+.mv-stage > a, .mv-stage > iframe { position: absolute; inset: 0; display: block; width: 100%; height: 100%; border: 0; }
+.mv-stage img { width: 100%; height: 100%; object-fit: cover; transition: opacity .2s var(--ease); }
+.mv-stage > a:hover { text-decoration: none; }
+.mv-stage > a:hover img { opacity: .9; }
+.mv-stage > a:focus-visible { outline-offset: -6px; outline: 2px solid var(--paper); box-shadow: inset 0 0 0 4px var(--ink); }
+.mv-play {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  display: grid;
+  place-items: center;
+  width: clamp(56px, 6.4vw, 92px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: rgb(241 240 235 / .92);
+  color: var(--ink);
+  transform: translate(-50%, -50%);
+  transition: transform .2s var(--ease), background-color .2s var(--ease);
+}
+.mv-play svg { width: 34%; height: auto; margin-left: 7%; }
+.mv-stage > a:hover .mv-play { background: var(--paper); transform: translate(-50%, -50%) scale(1.06); }
+.mv-caption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2px 16px;
+  margin-top: 10px;
+  color: var(--ink-2);
+  font-size: 15px;
+  line-height: 1.45;
+}
+.mv-caption .mv-label { color: var(--brand); font-weight: 500; }
+.mv-caption a { display: inline-flex; align-items: center; min-height: 44px; overflow-wrap: anywhere; }
+.mv-caption a:hover { text-decoration: underline; text-underline-offset: .24em; }
+
+@media (max-width: 615px) {
+  /* Phones: the player runs edge to edge; the caption keeps the page gutter. */
+  .mv-stage { margin-inline: calc(-1 * var(--gutter)); }
+  .mv-caption { flex-direction: column; gap: 0; margin-top: 8px; }
+  .mv-caption a { min-height: 32px; }
+}
+
+/* LEDEPT season index: a small pointer under the Timeless Blend card. */
+.mv-teaser { grid-column: 1; grid-row: 2; display: grid; grid-template-columns: minmax(96px, 38%) minmax(0, 1fr); align-items: center; gap: clamp(12px, 1.4vw, 20px); margin-top: calc(-1 * clamp(4px, 1.2vw, 20px)); }
+.mv-teaser:hover { text-decoration: none; }
+.mv-thumb { position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden; background: #111; }
+.mv-thumb img { width: 100%; height: 100%; object-fit: cover; transition: opacity .2s var(--ease); }
+.mv-teaser:hover .mv-thumb img { opacity: .9; }
+.mv-thumb .mv-play { width: clamp(30px, 2.6vw, 38px); }
+.mv-teaser > span:last-child { display: flex; flex-direction: column; gap: 2px; min-width: 0; overflow-wrap: anywhere; }
+.mv-teaser small { color: var(--brand); font-size: 14px; font-weight: 500; line-height: 1.45; }
+.mv-teaser b { font-weight: 500; font-size: 15px; line-height: 1.4; }
+.mv-teaser:hover b { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .22em; }
+.mv-teaser:focus-visible { outline-offset: 3px; }
+@media (max-width: 800px) {
+  /* Cards span two subgrid rows here; the pointer takes the row after them. */
+  .mv-teaser { grid-row: 3; grid-template-columns: minmax(0, 1fr); gap: 8px; margin-top: 0; align-items: start; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mv-play { transition: none; }
+}
